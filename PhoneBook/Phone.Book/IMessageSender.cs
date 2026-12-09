@@ -1,7 +1,6 @@
-﻿namespace Phone.Book
+﻿namespace Phone.Book;
+
+public interface IMessageSender
 {
-    public interface IMessageSender
-    {
-        Task Send(string to, string address, string subject, string body);
-    }
+    Task Send(string to, string address, string subject, string body);
 }

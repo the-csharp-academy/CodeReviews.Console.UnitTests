@@ -1,27 +1,26 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
-namespace Phone.Book
+namespace Phone.Book;
+
+public class AppDbContext : DbContext
 {
-    public class AppDbContext : DbContext
+    public DbSet<ContactEntity> Contacts { get; set; }
+
+    public AppDbContext()
     {
-        public DbSet<ContactEntity> Contacts { get; set; }
+        Database.EnsureCreated();
+    }
 
-        public AppDbContext()
-        {
-            Database.EnsureCreated();
-        }
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+    {
+        Database.EnsureCreated();
+    }
 
-        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        if (!optionsBuilder.IsConfigured)
         {
-            Database.EnsureCreated();
-        }
-
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-                optionsBuilder.UseSqlite("Data Source=app.db");
-            }
+            optionsBuilder.UseSqlite("Data Source=app.db");
         }
     }
 }
