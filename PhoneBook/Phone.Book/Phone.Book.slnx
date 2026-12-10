@@ -1,5 +1,0 @@
-<Solution>
-  <Project Path="../Phone.Book.InterationTests/Phone.Book.InterationTests.csproj" />
-  <Project Path="../Phone.Book.UnitTests/PhoneBook.UnitTests.csproj" />
-  <Project Path="Phone.Book.csproj" />
-</Solution>

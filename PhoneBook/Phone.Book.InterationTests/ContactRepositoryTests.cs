@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace Phone.Book.InterationTests;
+namespace Phone.Book.IntegrationTests;
 
     [TestFixture]
 public class ContactRepositoryTests
@@ -185,8 +185,7 @@ public class ContactRepositoryTests
     [Test]
     public async Task DeleteContactNonExistingId()
     {
-        Assert.ThrowsAsync<InvalidOperationException>(async () =>
-            await _repository.DeleteContact(99999));
+        Assert.ThrowsAsync<InvalidOperationException>(async () => await _repository.DeleteContact(99999));
     }
 
     [Test]

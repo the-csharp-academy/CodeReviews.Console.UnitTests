@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="Phone.Book.InterationTests/Phone.Book.InterationTests.csproj" />
+  <Project Path="Phone.Book.InterationTests/Phone.Book.IntegrationTests.csproj" />
   <Project Path="Phone.Book.UnitTests/PhoneBook.UnitTests.csproj" />
   <Project Path="Phone.Book/Phone.Book.csproj" />
 </Solution>
